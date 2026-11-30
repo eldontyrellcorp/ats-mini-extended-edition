@@ -390,6 +390,18 @@ Notes:
 
 ## Version history
 
+### Version 1.14
+
+**Changed**
+
+* CW and RTTY: more stations logged (calls without DE or K, reports such as 5NN).
+
+### Version 1.13
+
+**Fixed**
+
+* No freeze when Wi-Fi goes off with MQTT on.
+
 ### Version 1.12
 
 **Added**
