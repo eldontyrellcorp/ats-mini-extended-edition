@@ -390,6 +390,16 @@ Notes:
 
 ## Version history
 
+### Version 1.15
+
+**Added**
+
+* FT8, FT4, Beacons, Propagation: the clock is set over Wi-Fi when needed.
+
+**Fixed**
+
+* No freeze when Wi-Fi connects.
+
 ### Version 1.14
 
 **Changed**
