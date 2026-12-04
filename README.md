@@ -150,7 +150,8 @@ From 1.04 or older, upload `ats-mini.ino.bin` with **Manual upload** on the web 
 * **Quick menu:** a click on the RADIO page opens it: favorites, volume, band, mode, step, bandwidth, AGC, squelch, SoftMute, AVC, frequency.
 * **Quick favorites:** five buttons, each a frequency or an Internet radio station, recalled with one click.
 * **Memories screen:** a double-click on the RADIO page lists the stored memories like the ETM screen, with their names and frequencies, saves the current frequency with an automatic name, and scans the memories. See [Memories](#memories).
-* **ETM (Easy Tuning Mode):** scans the band once and steps through the stations found, with a Low, Normal or High sensitivity.
+* **ETM (Easy Tuning Mode):** scans the band once and steps through the stations found, with their names, with a Low, Normal or High sensitivity.
+* **ETM+:** on the short-wave bands, a station list per hour of the day (like the Tecsun PL-330), scanning only the broadcast bands.
 * **Languages:** English, French, Dutch and German.
 * **Themes:** twelve additional color themes, followed by all the new screens.
 * **Sleep clock:** a big clock with date, home city temperature, frequency and battery on the sleeping display.
@@ -389,6 +390,13 @@ Notes:
 * The decoders using the ADC input need Wi-Fi off, so the API is not reachable meanwhile: save the picture, then turn Wi-Fi on to download it.
 
 ## Version history
+
+### Version 1.16
+
+**Added**
+
+* **ETM+** (SIGNAL): a station list per hour on short waves, faster scan.
+* **ETM** keeps the station names (RDS, EiBi, memories).
 
 ### Version 1.15
 
