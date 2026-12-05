@@ -16,7 +16,7 @@ All the credit for the receiver firmware itself (tuning, display, menus, memorie
 * [Installing](#installing)
   * [First installation, step by step](#first-installation-step-by-step)
 * [Features](#features)
-* [Internet radio: PCM5102 DAC or PDM output](#internet-radio-pcm5102-dac-or-pdm-output)
+* [Internet radio: through the receiver, a PCM5102 DAC or the PDM output](#internet-radio-through-the-receiver-a-pcm5102-dac-or-the-pdm-output)
 * [Microphone input for the decoders](#microphone-input-for-the-decoders)
 * [Memories](#memories)
 * [MQTT](#mqtt)
@@ -172,7 +172,7 @@ From 1.04 or older, upload `ats-mini.ino.bin` with **Manual upload** on the web 
 
 * **Weather** for your home location anywhere in the world (city search worldwide, coordinates, or a country list; also on the web Config page) (now, 24 hours, 10 days, Celsius or Fahrenheit; the current weather also on the RADIO page), **Propagation** with a grey-line map, **Best band now**, **On air now** (EiBi), **Space-weather alert**.
 * **Spectrum**, **waterfall** and **live waterfall** on every band.
-* **Internet radio** through a PCM5102 DAC or the PDM output. See [Internet radio](#internet-radio-pcm5102-dac-or-pdm-output).
+* **Internet radio** played by the receiver itself with no wiring (**IR via radio**), or through a PCM5102 DAC or the PDM output. Hold the button for 2 s to leave it at once. See [Internet radio](#internet-radio-through-the-receiver-a-pcm5102-dac-or-the-pdm-output).
 * **SWL log:** the FT8/FT4/WSPR stations heard, and the CW/RTTY stations whose callsign is decoded twice, kept as ADIF with a signal report; browse it on the receiver or on the web, download it, or upload it to eQSL.cc.
 * **DX map:** the stations of the SWL log with a grid square on a world map with their paths from home, the longest first.
 * **DX cluster:** live spots from a telnet DX cluster (or the Reverse Beacon Network), tune to a spot in one click.
@@ -186,20 +186,20 @@ From 1.04 or older, upload `ats-mini.ino.bin` with **Manual upload** on the web 
 * **Web pages:** memories (with CSV import), Config (with MQTT and My stations), Wi-Fi, SWL log, Update.
 * **Wi-Fi power** setting (2 ... 19.5 dBm) and a Bluetooth LE remote control page.
 
-## Internet radio: PCM5102 DAC or PDM output
+## Internet radio: through the receiver, a PCM5102 DAC or the PDM output
 
-The Internet radio (TOOLS page) plays stations from the [radio-browser.info](https://www.radio-browser.info) directory (top stations, your country, genres, search), up to 32 favorites and up to 20 stream URLs of your own (**My stations** on the web Config page). MP3, AAC, FLAC, Opus and Vorbis are supported. It needs a Wi-Fi connection to the Internet and a correct clock. The receiver itself is muted while the Internet radio plays: the sound comes out of the DAC or of the PDM output only, not out of the receiver's speaker.
+The Internet radio (TOOLS page) plays stations from the [radio-browser.info](https://www.radio-browser.info) directory (top stations, your country, genres, search), up to 32 favorites and up to 20 stream URLs of your own (**My stations** on the web Config page). MP3, AAC, FLAC, Opus and Vorbis are supported. It needs a Wi-Fi connection to the Internet and a correct clock. Hold the button for 2 s anywhere in the Internet radio to leave it at once; the station search keyboard has letters and digits.
 
-The SI4732 receiver has no digital audio input, so the stream needs its own output. There are two ways:
+The SI4732 receiver has no digital audio input, so the stream needs a way to reach the speaker. There are three:
 
-| | PCM5102 DAC | PDM output |
-|---|---|---|
-| Parts | A PCM5102 (PCM5102A) I2S DAC module | Two resistors and three capacitors |
-| Pins | IO12, IO13, IO14 (+ IO44 for mute) | IO43 only |
-| Sound | Stereo, line level, very clean | Mono, line level after the filter, some hiss |
-| Setting | **PCM5102 DAC: On** | **IO43 Pin: PDM out** |
+| | Through the receiver | PCM5102 DAC | PDM output |
+|---|---|---|---|
+| Parts | None | A PCM5102 (PCM5102A) I2S DAC module | Two resistors and three capacitors |
+| Pins | None (backlight line) | IO12, IO13, IO14 (+ IO44 for mute) | IO43 only |
+| Sound | Mono, FM quality, on the receiver's speaker | Stereo, line level, very clean | Mono, line level after the filter, some hiss |
+| Setting | **IR via radio: FM** | **PCM5102 DAC: On** | **IO43 Pin: PDM out** |
 
-Both can be used together: the Internet radio then plays on both outputs. The pins below are spare pads of the receiver board, or pins of the ESP32-S3 module:
+The DAC and the PDM output can be used together: the Internet radio then plays on both outputs. The pins below are spare pads of the receiver board, or pins of the ESP32-S3 module:
 
 | GPIO | Board | Used for |
 |------|-------|----------|
@@ -210,6 +210,16 @@ Both can be used together: the Internet radio then plays on both outputs. The pi
 | IO44 | RXD0, pin 36 of the ESP32-S3 module | DAC XSMT (mute): high while a station plays, low otherwise |
 
 IO43 and IO44 are the UART0 pins of the module; the firmware uses the USB port for the serial console, so they are free. All the other pins are taken (IO39-42 and IO45-48 are the display data bus): do not use them.
+
+### Through the receiver (no wiring)
+
+With **SETUP → IR via radio: FM**, the receiver plays the stream itself, on its own speaker or headphones. The ESP32-S3 sends a 40 Mbit/s bit stream on the backlight line (GPIO38): a square wave of 8 to 19 MHz whose image at 80 MHz plus that frequency falls in the FM band. Its trace radiates a very weak FM signal that the SI4732 picks up a few centimeters away, on the same board.
+
+* When the Internet radio opens, the receiver searches the quietest frequency between 88.1 and 98.9 MHz (a few seconds), tunes to it and plays the stream there; the player screen shows the frequency.
+* The audio is mono, frequency modulated (+-66 kHz) with the pre-emphasis of the **FM Region** setting.
+* The knob sets the receiver volume. The band and frequency come back when the Internet radio closes.
+* The backlight runs at half brightness while a station plays (the bit stream is a square wave). The pin is driven weakly, so that Wi-Fi keeps working.
+* The signal is weak: the receiver may hear some hiss, depending on the board.
 
 ### With a PCM5102 DAC
 
@@ -230,7 +240,7 @@ Many modules have solder bridges on the back (H1L FLT, H2L DEMP, H3L XSMT, H4L F
 
 Plug headphones, an active speaker or an amplifier into the 3.5 mm jack of the module (line level). Keep the wires short, and route them away from the antenna input: the I2S clocks are stopped and the pins held low when the Internet radio is closed, to avoid birdies on HF.
 
-On the receiver: **SETUP → PCM5102 DAC: On**. The Internet radio tile is grayed out until the DAC or the PDM output is turned on.
+On the receiver: **SETUP → PCM5102 DAC: On**. The Internet radio tile is grayed out until the DAC, the PDM output or **IR via radio** is turned on.
 
 ### With the PDM output (no DAC)
 
@@ -391,6 +401,14 @@ Notes:
 * The decoders using the ADC input need Wi-Fi off, so the API is not reachable meanwhile: save the picture, then turn Wi-Fi on to download it.
 
 ## Version history
+
+### Version 1.18
+
+**Added**
+
+* **Internet radio through the receiver**, with no wiring (**IR via radio: FM**): the stream is sent as a weak FM signal on a free frequency and played on the receiver's speaker.
+* **Internet radio**: hold the button for 2 s to leave it at once.
+* **Digits** on the on-screen keyboard (Internet radio search, place names).
 
 ### Version 1.17
 
@@ -578,6 +596,20 @@ Notes:
 The first release of this edition: FT8 and FT4 (with band hopping), CW, RTTY, PSK31, SSTV and WEFAX decoders, with the INMP441 microphone or the IO11 ADC as input; weather, propagation, grey line, best band, On air now (EiBi), spectrum and waterfall, space-weather alert; English, French, Dutch and German menus.
 
 
+## Documentation
+
+The full user manual is in [`docs/source/manual.md`](docs/source/manual.md). Each change is listed in the [`changelog/`](changelog) folder.
+
+## Building
+
+The firmware is an Arduino sketch in the `ats-mini/` folder. Build it from the repository root with:
+
+```
+arduino-cli compile --warnings all ats-mini
+```
+
+See [`docs/source/development.md`](docs/source/development.md) for the details.
+
 ## License
 
-MIT. Copyright of the original work belongs to its authors.
+MIT, see [`LICENSE`](LICENSE). Copyright of the original work belongs to its authors.
