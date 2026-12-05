@@ -164,6 +164,7 @@ From 1.04 or older, upload `ats-mini.ino.bin` with **Manual upload** on the web 
 * **SSTV** (Martin, Scottie, Robot, PD, B/W; automatic from the VIS header, or a chosen mode with **Start now**) and **WEFAX**, with up to five saved pictures.
 * **Beacons:** the 18 NCDXF/IARU beacons on 14.100 ... 28.200 MHz.
 * **NAVTEX** maritime safety messages on 518, 490 and 4209.5 kHz, with a list of the messages received.
+* **WSPR** decoder on the WSPR frequencies (160M ... 10M): callsign, locator, power, SNR, drift and distance of each station, decoded every 2 minutes.
 * **Input:** the receiver audio on IO11 (ADC, default, with Wi-Fi off) or an INMP441 I2S microphone (**Input: Mic**, works with Wi-Fi on). With **MQTT queue** on, the decoders switch Wi-Fi off by themselves and send the MQTT messages later.
 * In every decoder: input level meter, speaker on/off, knob as volume control, seven waterfall color presets and a noise filter.
 
@@ -172,7 +173,7 @@ From 1.04 or older, upload `ats-mini.ino.bin` with **Manual upload** on the web 
 * **Weather** for your home location anywhere in the world (city search worldwide, coordinates, or a country list; also on the web Config page) (now, 24 hours, 10 days, Celsius or Fahrenheit; the current weather also on the RADIO page), **Propagation** with a grey-line map, **Best band now**, **On air now** (EiBi), **Space-weather alert**.
 * **Spectrum**, **waterfall** and **live waterfall** on every band.
 * **Internet radio** through a PCM5102 DAC or the PDM output. See [Internet radio](#internet-radio-pcm5102-dac-or-pdm-output).
-* **SWL log:** the FT8/FT4 stations heard, and the CW/RTTY stations whose callsign is decoded twice, kept as ADIF with a signal report; browse it on the receiver or on the web, download it, or upload it to eQSL.cc.
+* **SWL log:** the FT8/FT4/WSPR stations heard, and the CW/RTTY stations whose callsign is decoded twice, kept as ADIF with a signal report; browse it on the receiver or on the web, download it, or upload it to eQSL.cc.
 * **DX map:** the stations of the SWL log with a grid square on a world map with their paths from home, the longest first.
 * **DX cluster:** live spots from a telnet DX cluster (or the Reverse Beacon Network), tune to a spot in one click.
 * **Bricks** game.
@@ -390,6 +391,12 @@ Notes:
 * The decoders using the ADC input need Wi-Fi off, so the API is not reachable meanwhile: save the picture, then turn Wi-Fi on to download it.
 
 ## Version history
+
+### Version 1.17
+
+**Added**
+
+* **WSPR** decoder (DECODE), stations in the SWL log and on the DX map.
 
 ### Version 1.16
 
