@@ -15,6 +15,7 @@ All the credit for the receiver firmware itself (tuning, display, menus, memorie
 * [Screenshots](#screenshots)
 * [Installing](#installing)
   * [First installation, step by step](#first-installation-step-by-step)
+  * [Setting up Wi-Fi for the first time](#setting-up-wi-fi-for-the-first-time)
 * [Features](#features)
 * [Internet radio: through the receiver, a PCM5102 DAC or the PDM output](#internet-radio-through-the-receiver-a-pcm5102-dac-or-the-pdm-output)
 * [Microphone input for the decoders](#microphone-input-for-the-decoders)
@@ -84,7 +85,7 @@ Switch the receiver on and connect it to the computer. A new serial port appears
 * macOS: `/dev/tty.usbmodemXXXX`.
 * Linux: `/dev/ttyACM0`. If the port cannot be opened, add your user to the `dialout` group (`sudo usermod -aG dialout $USER`, then log out and in).
 
-If no port appears, or flashing fails to connect: switch the receiver off, hold the **BOOT** button (on the board, if fitted), connect the cable or switch on, then release BOOT. The receiver is then in download mode (the screen stays dark), see also [recovery](https://esp32-si4732.github.io/ats-mini/recovery.html).
+If no port appears, or flashing fails to connect: switch the receiver off, hold the **BOOT** button (on the board, if fitted), connect the cable or switch on, then release BOOT. The receiver is then in download mode (the screen stays dark), see also [recovery](docs/source/recovery.md).
 
 **5. Flash**
 
@@ -112,7 +113,7 @@ If the screen stays dark, restarts in a loop, or About shows 0 PSRAM, the other 
 
 **7. Set up Wi-Fi for the next updates**
 
-In **Settings → Wi-Fi**, choose **AP Only**, connect a phone or computer to the `ATS-Mini` network and open <http://10.1.1.1>. On the **Wi-Fi** page enter your home network, then set the receiver to **Connect** (or **AP+Connect**). Future versions then install from **Settings → Update FW** without a cable.
+Follow [Setting up Wi-Fi for the first time](#setting-up-wi-fi-for-the-first-time) below. Future versions then install from **Settings → Update FW** without a cable.
 
 #### Flashing the separate files
 
@@ -130,6 +131,43 @@ uvx --from esptool esptool --chip esp32s3 --port SERIAL_PORT --baud 921600 write
 ```
 
 Do not leave out `boot_app0.bin`, or the receiver may keep starting the previous firmware.
+
+### Setting up Wi-Fi for the first time
+
+The receiver has a 2.4 GHz Wi-Fi only (5 GHz networks are not seen). It cannot be given your network name and password from its own screen, so the first time it creates a small network of its own, and you use a phone or computer to tell it about your home network. This takes about two minutes and is done once.
+
+**1. Turn on the receiver's own network**
+
+On the receiver, open **Settings → Wi-Fi** and choose **AP Only**. The receiver briefly shows its address, `10.1.1.1`, and the Wi-Fi icon next to the battery changes color.
+
+**2. Join it from a phone or computer**
+
+In the Wi-Fi list of the phone or computer, join the network called `ATS-Mini`. It has no password and no Internet access, so the phone may warn about it: stay connected. If the page does not load later, turn off the mobile data and any VPN for now.
+
+**3. Open the receiver's web page**
+
+In a browser, open <http://10.1.1.1> (or <http://atsmini.local>). The status page of the receiver opens.
+
+**4. Enter your home network**
+
+Click the **Wi-Fi** link. In one of the three access point lines, type the name (SSID) and the password of your home network, exactly as written (capitals count), and save. Up to three networks can be stored (home, a friend's, a phone hotspot for when you are out); the receiver tries them in turn. Turn on **Scan Hidden SSIDs** only if your network does not broadcast its name, as it makes connecting slower.
+
+**5. Switch to Connect**
+
+Still on the **Wi-Fi** page (or on the receiver in **Settings → Wi-Fi**), set the mode to **Connect**, or to **AP+Connect** to keep the `ATS-Mini` network as well. The receiver restarts its Wi-Fi and briefly shows the address it got from your router, for example `192.168.1.57`. The browser may lose the page at this point: this is normal.
+
+**6. Check it**
+
+Join your phone or computer to your home network again and open the address the receiver showed, or <http://atsmini.local>. If the page opens, the receiver is connected. Its clock sets itself over the Internet, and **Settings → Update FW → Check** now works.
+
+**If it does not connect**
+
+* Check the name and the password on the **Wi-Fi** page (back in **AP Only** mode), and that the network is 2.4 GHz. A router that mixes 2.4 and 5 GHz under one name is fine.
+* Move the receiver closer to the router, or raise **Wi-Fi Power** in the Settings menu.
+* The receiver can always be reached again with **AP Only**, whatever happens to the home network.
+* Bluetooth and Wi-Fi together can make the receiver unstable: keep Bluetooth off.
+
+Later, **Settings → Wi-Fi** switches between the modes (**Off** saves the battery). More about the modes, the other web pages and the login that protects them is in the [manual](https://github.com/eldontyrellcorp/ats-mini-max/blob/main/docs/source/manual.md#wi-fi).
 
 ### Updates over Wi-Fi (from 1.05)
 
@@ -152,10 +190,11 @@ From 1.04 or older, upload `ats-mini.ino.bin` with **Manual upload** on the web 
 * **Memories screen:** a double-click on the RADIO page lists the stored memories like the ETM screen, with their names and frequencies, saves the current frequency with an automatic name, and scans the memories. See [Memories](#memories).
 * **ETM (Easy Tuning Mode):** scans the band once and steps through the stations found, with their names, with a Low, Normal or High sensitivity.
 * **ETM+:** on the short-wave bands, a station list per hour of the day (like the Tecsun PL-330), scanning only the broadcast bands.
+* **Menus remember the last choice:** the short press menu of a screen opens on the option chosen last time.
 * **Languages:** English, French, Dutch and German.
 * **Themes:** twelve additional color themes, followed by all the new screens.
 * **Sleep clock:** a big clock with date, home city temperature, frequency and battery on the sleeping display.
-* **LW band** (experimental, 150 - 300 kHz).
+* **LW band** (experimental, 136 - 300 kHz).
 
 ### Decoders (DECODE page)
 
@@ -173,6 +212,7 @@ From 1.04 or older, upload `ats-mini.ino.bin` with **Manual upload** on the web 
 * **Weather** for your home location anywhere in the world (city search worldwide, coordinates, or a country list; also on the web Config page) (now, 24 hours, 10 days, Celsius or Fahrenheit; the current weather also on the RADIO page), **Propagation** with a grey-line map, **Best band now**, **On air now** (EiBi), **Space-weather alert**.
 * **Spectrum**, **waterfall** and **live waterfall** on every band.
 * **Internet radio** played by the receiver itself with no wiring (**IR via radio**), or through a PCM5102 DAC or the PDM output. Hold the button for 2 s to leave it at once. See [Internet radio](#internet-radio-through-the-receiver-a-pcm5102-dac-or-the-pdm-output).
+* **KiwiSDR:** listen to the public KiwiSDR receivers around the world, nearest first or by country, with band, mode, bandwidth, step and frequency, through the same outputs as the Internet radio.
 * **SWL log:** the FT8/FT4/WSPR stations heard, and the CW/RTTY stations whose callsign is decoded twice, kept as ADIF with a signal report; browse it on the receiver or on the web, download it, or upload it to eQSL.cc.
 * **DX map:** the stations of the SWL log with a grid square on a world map with their paths from home, the longest first.
 * **DX cluster:** live spots from a telnet DX cluster (or the Reverse Beacon Network), tune to a spot in one click.
@@ -401,6 +441,48 @@ Notes:
 * The decoders using the ADC input need Wi-Fi off, so the API is not reachable meanwhile: save the picture, then turn Wi-Fi on to download it.
 
 ## Version history
+
+### Version 1.22
+
+**Added**
+
+* **Tuning scale with stations**: the RADIO screen shows the tuning scale again, along the bottom. On shortwave and below, small triangles mark the stations of the EiBi schedule that are on air now, within about 200 kHz of the tuned frequency; none are drawn outside the band.
+* **KiwiSDR second list**: when the receiver list site (rx.linkfanel.net) is down, the list of receivers with a GPS fix from kiwisdr.com is used instead.
+
+**Changed**
+
+* **New look**: rounded tab strip with the battery and Wi-Fi icons beside it, filled chips for the mode and the VFO, one signal bar that fills with a color gradient, and Step, Bandwidth and Volume cards on the RADIO screen. The SIGNAL and TOOLS tiles have icons, Setup rows are cards with switches for On/Off settings, Memories shows the station on a card, the quick menu and favorites float over the dimmed screen, and full-screen tools have a pill title. Every color theme follows.
+* **LW band**: now 136 - 300 kHz. The receiver stays at 150 kHz and the BFO reaches the signals just below it, such as the DWD RTTY on 147.3 kHz.
+* **README**: a step-by-step guide to [set up Wi-Fi for the first time](#setting-up-wi-fi-for-the-first-time).
+
+**Fixed**
+
+* **DX map**: the title is no longer partly covered by the map.
+
+### Version 1.21
+
+**Fixed**
+
+* **Decoders and Wi-Fi**: no more occasional crash when a decoder turns Wi-Fi off (or Wi-Fi is switched off) while the weather or the space-weather alerts are downloading.
+
+### Version 1.20
+
+**Added**
+
+* **KiwiSDR** (Tools): listen to the public KiwiSDR receivers around the world, nearest first or by country, and change the band, mode, bandwidth, step and frequency; through the outputs of the Internet radio (DAC, PDM or the receiver itself).
+* **Menus remember the last choice**: the short press menu of a screen opens on the option chosen last time.
+* **Crash report**: after a crash or a watchdog reset, the next start shows the reason with the screen that was open.
+
+**Fixed**
+
+* **WSPR**: no more occasional watchdog resets while decoding.
+* **Wi-Fi**: no more occasional watchdog resets when Wi-Fi connects with the weather or the space-weather alerts on.
+
+### Version 1.19
+
+**Fixed**
+
+* **Internet radio**: the station search (by name, country, genre, top stations) no longer fails after listening to a station.
 
 ### Version 1.18
 
