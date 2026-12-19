@@ -2,7 +2,7 @@
 
 Firmware for the SI4732 (ESP32-S3) Mini/Pocket Receiver, with digital mode decoders, Internet radio, MQTT, propagation tools, weather and a multilingual interface added.
 
-Latest version: **1.10**. Download it from the [Releases](https://github.com/eldontyrellcorp/ats-mini-extended-edition/releases) page.
+Latest version: **1.22**. Download it from the [Releases](https://github.com/eldontyrellcorp/ats-mini-extended-edition/releases) page.
 
 ## Credits
 
