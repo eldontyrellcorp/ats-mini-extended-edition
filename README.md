@@ -2,7 +2,7 @@
 
 Firmware for the SI4732 (ESP32-S3) Mini/Pocket Receiver, with digital mode decoders, Internet radio, MQTT, propagation tools, weather and a multilingual interface added.
 
-Latest version: **1.22**. Download it from the [Releases](https://github.com/eldontyrellcorp/ats-mini-extended-edition/releases) page.
+Latest version: **1.23**. Download it from the [Releases](https://github.com/eldontyrellcorp/ats-mini-extended-edition/releases) page.
 
 ## Credits
 
@@ -210,6 +210,7 @@ From 1.04 or older, upload `ats-mini.ino.bin` with **Manual upload** on the web 
 ### Tools (TOOLS and SIGNAL pages)
 
 * **Weather** for your home location anywhere in the world (city search worldwide, coordinates, or a country list; also on the web Config page) (now, 24 hours, 10 days, Celsius or Fahrenheit; the current weather also on the RADIO page), **Propagation** with a grey-line map, **Best band now**, **On air now** (EiBi), **Space-weather alert**.
+* **EiBi stations**: the stations on air marked on the tuning scale, and the distance to the transmitter after the station name.
 * **Spectrum**, **waterfall** and **live waterfall** on every band.
 * **Internet radio** played by the receiver itself with no wiring (**IR via radio**), or through a PCM5102 DAC or the PDM output. Hold the button for 2 s to leave it at once. See [Internet radio](#internet-radio-through-the-receiver-a-pcm5102-dac-or-the-pdm-output).
 * **KiwiSDR:** listen to the public KiwiSDR receivers around the world, nearest first or by country, with band, mode, bandwidth, step and frequency, through the same outputs as the Internet radio.
@@ -441,6 +442,22 @@ Notes:
 * The decoders using the ADC input need Wi-Fi off, so the API is not reachable meanwhile: save the picture, then turn Wi-Fi on to download it.
 
 ## Version history
+
+### Version 1.23
+
+**Added**
+
+* **Distance to EiBi stations**: the distance from your home location (set in the Weather screen) to the transmitter is shown after the station name, when EiBi gives its site. Load the EiBi schedule again after updating to get the distances.
+
+**Changed**
+
+* **RADIO screen**: more space between the frequency, the station name, the signal bar, the cards and the tuning scale.
+* **Tuning scale**: the stations on air are marked with small dashes instead of triangles.
+* **WEFAX pictures**: saved charts are shown at full width and scrolled with the knob, instead of being shrunk to the screen height.
+
+**Fixed**
+
+* **Tuning scale**: no station is marked while the clock is not set (every station of the schedule was marked).
 
 ### Version 1.22
 
